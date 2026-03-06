@@ -1,0 +1,16 @@
+[debug] [2026-03-05T08:06:21.114Z] ----------------------------------------------------------------------
+[debug] [2026-03-05T08:06:21.115Z] Command:       /usr/bin/node /sessions/happy-friendly-ramanujan/.npm-global/bin/firebase login --no-localhost
+[debug] [2026-03-05T08:06:21.115Z] CLI Version:   15.8.0
+[debug] [2026-03-05T08:06:21.115Z] Platform:      linux
+[debug] [2026-03-05T08:06:21.115Z] Node Version:  v22.22.0
+[debug] [2026-03-05T08:06:21.116Z] Time:          Thu Mar 05 2026 08:06:21 GMT+0000 (Coordinated Universal Time)
+[debug] [2026-03-05T08:06:21.116Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-03-05T08:06:21.117Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-03-05T08:06:21.301Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
+[error] 
+[error] Error: Cannot run login in non-interactive mode. See login:ci to generate a token for use in non-interactive environments.
+[debug] [2026-03-05T08:06:21.315Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 403
+[debug] [2026-03-05T08:06:21.315Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json "Connection blocked by network allowlist"
+[warn] ⚠  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection. 
+[debug] [2026-03-05T08:06:21.316Z] Failed to fetch MOTD FirebaseError: Unable to parse JSON: SyntaxError: Unexpected token 'C', "Connection"... is not valid JSON

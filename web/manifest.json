@@ -1,0 +1,11 @@
+{
+  "name": "Hawthorne",
+  "short_name": "Hawthorne",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2E7D32",
+  "description": "Study monitoring app based on the Hawthorne Effect",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false
+}

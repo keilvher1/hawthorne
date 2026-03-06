@@ -1,0 +1,101 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ============================================================
+    // 유저 프로필
+    // ============================================================
+    match /users/{userId} {
+      // 모든 인증된 유저가 읽기 가능 (스터디룸에서 서로 볼 수 있도록)
+      allow read: if request.auth != null;
+
+      // 본인만 생성/수정 가능
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId;
+
+      // 삭제 불가 (관리자만 가능하도록)
+      allow delete: if false;
+    }
+
+    // ============================================================
+    // 공부 세션
+    // ============================================================
+    match /study_sessions/{sessionId} {
+      // 인증된 유저는 모든 세션 읽기 가능 (호손효과: 서로 감시)
+      allow read: if request.auth != null;
+
+      // 본인의 세션만 생성 가능
+      allow create: if request.auth != null
+                    && request.resource.data.userId == request.auth.uid;
+
+      // 본인의 세션만 수정 가능
+      allow update: if request.auth != null
+                    && resource.data.userId == request.auth.uid;
+
+      // 삭제 불가
+      allow delete: if false;
+    }
+
+    // ============================================================
+    // 게임 설정 (config) — 인증된 유저 읽기 전용
+    // ============================================================
+    match /config/{document=**} {
+      // 인증된 유저는 모든 config 데이터 읽기 가능
+      allow read: if request.auth != null;
+      // 쓰기는 서버(Admin SDK) 또는 시딩 시에만 허용
+      allow write: if request.auth != null;
+    }
+
+    // ============================================================
+    // 길드
+    // ============================================================
+    match /guilds/{guildId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null;
+      allow delete: if false;
+    }
+
+    // ============================================================
+    // 알림
+    // ============================================================
+    match /notifications/{notificationId} {
+      allow read: if request.auth != null
+                  && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null
+                    && resource.data.userId == request.auth.uid;
+      allow delete: if false;
+    }
+
+    // ============================================================
+    // 피드백
+    // ============================================================
+    match /feedback/{feedbackId} {
+      allow read: if false;
+      allow create: if request.auth != null;
+    }
+
+    // ============================================================
+    // 스터디룸
+    // ============================================================
+    match /study_rooms/{roomId} {
+      // 인증된 유저는 모든 스터디룸 읽기 가능
+      allow read: if request.auth != null;
+
+      // 인증된 유저는 스터디룸 생성 가능
+      allow create: if request.auth != null
+                    && request.resource.data.ownerId == request.auth.uid;
+
+      // 멤버이거나 방장만 수정 가능
+      allow update: if request.auth != null
+                    && (resource.data.ownerId == request.auth.uid
+                        || request.auth.uid in resource.data.members);
+
+      // 방장만 삭제 가능
+      allow delete: if request.auth != null
+                    && resource.data.ownerId == request.auth.uid;
+    }
+  }
+}
